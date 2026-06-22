@@ -1,0 +1,83 @@
+[h1]Namalsk Blizzard Hearing[/h1]
+
+[b]Server-side infected hearing that follows Namalsk's blizzard phases.[/b]
+
+The wind now closes over infected hearing progressively instead of switching it off the instant a blizzard begins.
+
+[h2]Behaviour[/h2]
+[list]
+[*]Blizzard buildup: ordinary infected hearing fades smoothly from normal to heavily muffled.
+[*]Full blizzard: infected hearing fades through Namalsk's 60-second peak-wind ramp, then ordinary movement and interaction noise is fully masked by default.
+[*]Blizzard ending: infected hearing returns smoothly.
+[*]Gunshots, explosive grenades, explosions and projectile impacts remain audible throughout.
+[*]Visual detection, direct contact, damage and existing aggro are unchanged.
+[/list]
+
+[h2]Muted ordinary noise[/h2]
+[list]
+[*]Walking, running, sprinting, landing, rolling and climbing
+[*]Player voice
+[*]Doors and fences
+[*]Animation and inventory interaction sounds
+[*]Other scripted ambient sounds using DayZ's weather-noise system
+[/list]
+
+[h2]Installation[/h2]
+This is a [b]server-side-only[/b] mod. Players do not need to subscribe or add it to their launcher preset.
+
+Load Namalsk normally and add this mod through the server-only parameter:
+[code]-mod=@Namalsk Island;@Namalsk Survival
+-serverMod=@NamalskBlizzardHearing[/code]
+
+[h2]Requirements[/h2]
+[list]
+[*]Namalsk Island
+[*]Namalsk Survival
+[/list]
+
+[h2]Server configuration[/h2]
+The first server start creates:
+[code]$profile:NamalskBlizzardHearing/Settings.json[/code]
+
+Annotated example:
+[code]{
+    // Settings schema version. Leave this at 1.
+    "ConfigVersion": 1,
+
+    // Seconds between blizzard-state checks.
+    // Lower values react faster but perform checks more often. Range: 0.1-10.
+    "CacheIntervalSeconds": 1.0,
+
+    // Hearing remaining at the end of the buildup phase.
+    // 1.0 = normal hearing, 0.35 = 35% hearing, 0.0 = completely deaf.
+    "BuildupEndMultiplier": 0.35,
+
+    // Hearing remaining when the blizzard reaches full strength.
+    // The default 0.0 completely masks ordinary movement and interaction noise.
+    "PeakMultiplier": 0.0,
+
+    // Seconds spent fading from BuildupEndMultiplier to PeakMultiplier
+    // after the full-blizzard phase begins. Default matches Namalsk's wind ramp.
+    "PeakFadeSeconds": 60.0,
+
+    // If true, compatible NamalskNight ambience gradually restores infected
+    // senses as its lighter night weather replaces the whiteout.
+    "RespectNamalskNightSensoryPolicy": true,
+
+    // If true, phase changes and hearing multipliers are written to the RPT log.
+    "DebugLogging": false
+}[/code]
+
+[b]Important:[/b] The comments above are explanatory only. Standard JSON does not support comments. Edit the generated file's values without adding the [code]// comment[/code] lines, then restart the server.
+
+[h2]Notes[/h2]
+[list]
+[*]The buildup endpoint is 35% of normal hearing, with DayZ snowfall attenuation applied as well.
+[*]Smoke grenades currently use the ordinary scripted-noise path and are muted during the full blizzard.
+[*]This mod prevents new hearing-based aggro. It does not clear an infected's existing target.
+[*]The hearing curve, peak fade, cache interval, NamalskNight integration and debug logging are configurable in the server profile.
+[/list]
+
+[h2]Compatibility[/h2]
+Built and script-compiled against DayZ 1.29 and the current Namalsk Survival event API.
+Optionally integrates with NamalskNight: infected senses recover as its lighter night ambience replaces an active whiteout.

@@ -1,0 +1,10 @@
+name = "Namalsk Blizzard Hearing";
+picture = "";
+logoSmall = "";
+logo = "";
+logoOver = "";
+tooltip = "Namalsk Blizzard Hearing";
+overview = "Infected hearing fades with Namalsk blizzard phases. Gunshots and explosive grenades remain audible.";
+action = "";
+author = "James";
+version = "1.1.0";
